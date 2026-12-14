@@ -15,13 +15,25 @@ No external modules are required.
 
 ## Installation
 
-Download `Copy-CommandOutput.ps1` and dot-source it in your PowerShell session:
+Download `Copy-CommandOutput.ps1` and save it to a local folder.
+
+### Execution policy
+
+If your PowerShell execution policy prevents loading the script, you can allow scripts to run under the `RemoteSigned` policy for the current session:
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
+```
+
+This change applies only to the current PowerShell process. It does not permanently change your system or user execution policy.
+
+### Load the function
+
+Dot-source the script to load the function into your current PowerShell session:
 
 ```powershell
 . .\Copy-CommandOutput.ps1
 ```
-
-This loads the function into the current session.
 
 ## Usage
 
@@ -67,8 +79,6 @@ The function:
 Native applications such as Git, Azure CLI and other command-line tools expose an exit code through `$LASTEXITCODE`.
 
 The function resets `$global:LASTEXITCODE` to zero before execution and captures its value afterwards.
-
-**Note:** `$LASTEXITCODE` is a global PowerShell variable. Running this function changes its value in the current session.
 
 ### PowerShell errors
 
