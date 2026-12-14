@@ -8,6 +8,10 @@ A collection of practical, reusable tools and engineering resources developed th
 
 - **Copy-CommandOutput** — Captures PowerShell and native command output, displays it in the console, and copies the result to the Windows clipboard.
 
+### GitHub Actions
+
+- **Validate PowerShell** — Automatically checks PowerShell script syntax using Windows PowerShell 5.1 and PowerShell 7 on pushes and pull requests. Can also be run manually.
+
 ## Principles
 
 - Practical, reusable solutions.
