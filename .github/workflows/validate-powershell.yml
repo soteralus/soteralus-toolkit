@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   syntax-check:
-    name: Syntax check (${{ matrix.shell }})
+    name: PowerShell syntax validation
     runs-on: windows-latest
 
     strategy:
