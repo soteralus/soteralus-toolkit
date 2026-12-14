@@ -1,0 +1,63 @@
+name: Validate PowerShell
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  syntax-check:
+    name: Syntax check (${{ matrix.shell }})
+    runs-on: windows-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        shell:
+          - powershell
+          - pwsh
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Validate PowerShell syntax
+        shell: ${{ matrix.shell }}
+        run: |
+          $scripts = @(Get-ChildItem -Path . -Filter '*.ps1' -Recurse -File)
+
+          if ($scripts.Count -eq 0) {
+              throw "No PowerShell scripts were found."
+          }
+
+          $failed = $false
+
+          foreach ($script in $scripts) {
+              Write-Host "Checking: $($script.FullName)"
+
+              $tokens = $null
+              $parseErrors = $null
+
+              $null = [System.Management.Automation.Language.Parser]::ParseFile(
+                  $script.FullName,
+                  [ref]$tokens,
+                  [ref]$parseErrors
+              )
+
+              if ($parseErrors.Count -gt 0) {
+                  $failed = $true
+
+                  foreach ($errorRecord in $parseErrors) {
+                      Write-Error "$($script.FullName): $($errorRecord.Message) at line $($errorRecord.Extent.StartLineNumber)"
+                  }
+              }
+          }
+
+          if ($failed) {
+              throw "PowerShell syntax validation failed."
+          }
+
+          Write-Host "POWERSHELL_SYNTAX_VALIDATION_PASSED"
